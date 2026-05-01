@@ -1,0 +1,48 @@
+<?php
+if (!session_id()) session_start();
+include_once '../resources/db/CategoriaDB.php';
+$categorias = CategoriaDB::getCategorias();
+?>
+
+<body class="index-page">
+
+<header id="header" class="header d-flex align-items-center sticky-top">
+  <div class="container position-relative d-flex align-items-center justify-content-between">
+
+    <a href="index.php" class="logo d-flex align-items-center me-auto me-xl-0">
+      <h1 class="sitename">AccesibilidadMX</h1>
+    </a>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="index.php">Inicio</a></li>
+        <li><a href="articulos_ver.php">Artículos</a></li>
+        <li class="dropdown">
+          <a href="#"><span>Categorías</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <ul>
+            <?php foreach ($categorias as $cat): ?>
+              <li><a href="articulos_categoria.php?id=<?= $cat['id'] ?>"><?= htmlspecialchars($cat['categoria']) ?></a></li>
+            <?php endforeach; ?>
+          </ul>
+        </li>
+        <?php if (isset($_SESSION['usuario'])): ?>
+          <?php if ($_SESSION['tipo_usuario'] === 'administrador'): ?>
+            <li><a href="administrador_vista.php">Admin</a></li>
+          <?php endif; ?>
+          <li><a href="logout.php">Cerrar sesión (<?= htmlspecialchars($_SESSION['usuario']) ?>)</a></li>
+        <?php else: ?>
+          <li><a href="login.php">Iniciar sesión</a></li>
+          <li><a href="registro.php">Registrarse</a></li>
+        <?php endif; ?>
+      </ul>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+
+    <div class="header-social-links">
+      <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+      <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+      <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+    </div>
+
+  </div>
+</header>

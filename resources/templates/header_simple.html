@@ -1,0 +1,31 @@
+<?php
+if (!session_id()) session_start();
+?>
+
+<body>
+
+<header id="header" class="header d-flex align-items-center sticky-top">
+  <div class="container position-relative d-flex align-items-center justify-content-between">
+
+    <a href="index.php" class="logo d-flex align-items-center me-auto me-xl-0">
+      <h1 class="sitename">AccesibilidadMX</h1>
+    </a>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="index.php">Inicio</a></li>
+        <li><a href="articulos_ver.php">Artículos</a></li>
+        <?php if (isset($_SESSION['usuario'])): ?>
+          <?php if ($_SESSION['tipo_usuario'] === 'administrador'): ?>
+            <li><a href="administrador_vista.php">Admin</a></li>
+          <?php endif; ?>
+          <li><a href="logout.php">Cerrar sesión</a></li>
+        <?php else: ?>
+          <li><a href="login.php">Iniciar sesión</a></li>
+        <?php endif; ?>
+      </ul>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+
+  </div>
+</header>
